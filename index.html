@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihaela-Julieta Diaconu &mdash; Employability Portfolio | Arts Administration | Ravensbourne</title>
+<style>
+  :root {
+    --paper:      #fbf6ee;   /* warm cream canvas */
+    --paper-2:    #f4ebdd;   /* sand panel */
+    --rail:       #5a2f23;   /* deep clay/terracotta rail */
+    --rail-ink:   #f3e3d4;   /* text on the rail */
+    --rail-soft:  #c98a6f;   /* muted clay for rail sub-text */
+    --ink:        #2c2420;   /* near-black warm brown text */
+    --ink-soft:   #6a5b50;   /* muted brown */
+    --clay:       #b1492b;   /* terracotta accent (links, markers) */
+    --clay-dark:  #8f3a22;
+    --sage:       #5f6f4e;   /* muted sage/olive secondary accent */
+    --sage-soft:  #e7ead9;   /* pale sage panel */
+    --line:       #ddccb6;   /* warm hairline */
+    --line-soft:  #e9ddc9;
+    --maxw:       760px;     /* readable measure in the main column */
+    --rail-w:     272px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    /* all-system-sans; weight + size contrast carries the hierarchy */
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--clay-dark); }
+
+  /* ===================== Layout: fixed left sidebar + flowing main ===================== */
+  .layout { display: flex; align-items: stretch; }
+
+  .rail {
+    width: var(--rail-w);
+    flex: 0 0 var(--rail-w);
+    background: var(--rail);
+    color: var(--rail-ink);
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 34px 26px 28px;
+    border-right: 4px solid var(--clay-dark);
+  }
+
+  .brandmark {
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--rail-soft);
+    margin-bottom: 18px;
+  }
+  .rail h1 {
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin: 0 0 12px;
+    color: #fff;
+  }
+  .rail .course {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--rail-ink);
+    margin: 0 0 18px;
+  }
+  .rail .tagline {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--rail-ink);
+    border-left: 3px solid var(--clay);
+    padding-left: 12px;
+    margin: 0 0 14px;
+  }
+  .rail .aim {
+    font-size: 13px;
+    color: var(--rail-soft);
+    margin: 0 0 24px;
+  }
+
+  .rail nav { border-top: 1px solid rgba(243,227,212,.22); padding-top: 18px; }
+  .rail nav p {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--rail-soft); margin: 0 0 10px;
+  }
+  .rail nav ol { list-style: none; margin: 0; padding: 0; counter-reset: nav; }
+  .rail nav li { counter-increment: nav; margin: 0 0 2px; }
+  .rail nav a {
+    display: block;
+    color: var(--rail-ink);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .rail nav a::before {
+    content: counter(nav, decimal-leading-zero);
+    color: var(--clay);
+    font-weight: 700;
+    font-size: 11px;
+    margin-right: 9px;
+  }
+  .rail nav a:hover, .rail nav a:focus {
+    color: #fff;
+    border-bottom-color: var(--rail-soft);
+  }
+
+  /* ===================== Main column ===================== */
+  main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 0 64px;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 40px; }
+
+  section { padding: 46px 0 6px; border-bottom: 1px solid var(--line-soft); }
+  section:last-of-type { border-bottom: none; }
+
+  .kicker {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--clay); font-weight: 700; margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 28px; font-weight: 800; letter-spacing: -.015em;
+    line-height: 1.18; margin: 0 0 16px; color: var(--ink);
+  }
+  h3 {
+    font-size: 18.5px; font-weight: 800; letter-spacing: -.005em;
+    margin: 26px 0 6px; color: var(--clay-dark);
+  }
+  h4 { font-size: 14.5px; font-weight: 700; margin: 0 0 4px; color: var(--ink); }
+
+  .lede { font-size: 19px; line-height: 1.6; color: var(--ink); }
+
+  /* skill blocks: plain ruled list with a clay marker, not cards */
+  .skill { padding: 4px 0 8px 16px; border-left: 3px solid var(--line); margin: 0 0 6px; }
+  .skill.lead { border-left-color: var(--clay); }
+  .skill.elect { border-left-color: var(--sage); }
+  .skill dl { margin: 6px 0 0; }
+  .skill dt {
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 800; color: var(--ink-soft); margin: 8px 0 1px;
+  }
+  .skill dd { margin: 0; }
+  .skill .evidence {
+    display: block; margin-top: 8px; font-size: 14.5px; color: var(--ink-soft);
+    background: var(--sage-soft); border-radius: 6px; padding: 8px 12px;
+  }
+  .skill .evidence b { color: var(--sage); font-weight: 800; }
+
+  /* artefacts: ruled list */
+  ul.artefacts { list-style: none; margin: 8px 0 0; padding: 0; }
+  ul.artefacts li {
+    padding: 12px 0 12px 22px; border-top: 1px solid var(--line-soft); position: relative;
+  }
+  ul.artefacts li:first-child { border-top: none; }
+  ul.artefacts li::before {
+    content: ""; position: absolute; left: 0; top: 20px;
+    width: 9px; height: 9px; background: var(--clay); border-radius: 2px; transform: rotate(45deg);
+  }
+  ul.artefacts b { font-weight: 800; }
+
+  /* reflection panel */
+  .reflect-panel {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--sage);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 4px 0 0;
+  }
+  .reflect-panel .model {
+    font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--sage); font-weight: 800; margin: 0 0 10px;
+  }
+
+  ul.next { list-style: none; margin: 14px 0 0; padding: 0; }
+  ul.next li {
+    padding: 8px 0 8px 26px; position: relative; border-bottom: 1px dashed var(--line);
+  }
+  ul.next li:last-child { border-bottom: none; }
+  ul.next li::before {
+    content: "\2192"; /* arrow */
+    position: absolute; left: 0; top: 8px; color: var(--clay); font-weight: 800;
+  }
+
+  .ai-note {
+    background: var(--rail); color: var(--rail-ink);
+    border-radius: 8px; padding: 20px 24px; margin: 6px 0 0;
+  }
+  .ai-note h4 { color: #fff; }
+  .ai-note p { margin: 0; color: var(--rail-ink); }
+
+  .refs p { font-size: 14.5px; color: var(--ink-soft); }
+  .refs .ref { padding-left: 26px; text-indent: -26px; }
+
+  footer {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  footer .wrap { max-width: var(--maxw); }
+
+  /* ===================== Responsive: rail stacks on top on small screens ===================== */
+  @media (max-width: 820px) {
+    .layout { display: block; }
+    .rail {
+      position: static; width: auto; height: auto; flex: none;
+      border-right: none; border-bottom: 4px solid var(--clay-dark);
+      padding: 28px 22px 22px;
+    }
+    .rail nav ol {
+      display: flex; flex-wrap: wrap; gap: 4px 16px;
+    }
+    .rail nav li { margin: 0; }
+    .wrap { padding: 0 22px; }
+    section { padding: 36px 0 6px; }
+    h2 { font-size: 24px; }
+    .rail h1 { font-size: 24px; }
+  }
+  @media (max-width: 420px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ Fixed left sidebar: personal-branding + side nav ============ -->
+  <header class="rail">
+    <p class="brandmark">Employability Portfolio &middot; BSM24002</p>
+    <h1>Mihaela-Julieta Diaconu</h1>
+    <p class="course">BSc (Hons) Business Management (Level&nbsp;3), Academic and Professional Writing and Communication, Ravensbourne University London</p>
+    <p class="tagline">Business Management student with my sights on arts administration, turning audience instinct into evidenced, responsible communication.</p>
+    <p class="aim">Target direction: arts and cultural-sector administration and management (venues, festivals, museums and programming).</p>
+    <nav aria-label="Sections of this portfolio">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mandatory">Mandatory skills</a></li>
+        <li><a href="#elective">Elective skills</a></li>
+        <li><a href="#artefacts">Work &amp; artefacts</a></li>
+        <li><a href="#reflection">Reflection &amp; next steps</a></li>
+        <li><a href="#skills-log">BSM24003 skills log</a></li>
+        <li><a href="#skills-log-01">BSM24001 skills log</a></li>
+        <li><a href="#ai">A note on AI</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- ============ Main content ============ -->
+  <main>
+
+    <section id="about">
+      <div class="wrap">
+        <p class="kicker">About</p>
+        <h2>About me</h2>
+        <p class="lede">I'm partway through Level 3 of the Business Management degree, but the part of business I keep gravitating towards is the publicly-funded, not-for-profit cultural world: the people who actually run museums, galleries, theatres and festivals.</p>
+        <p>It's the management and programming side that pulls me in, not the performing. What I value professionally is audience empathy, decisions I can back with evidence, and doing things responsibly when you're accountable to the public and to funders. What you'll find on this page is my BSM24002 work and a note on the skill behind each piece. Where I want to end up is an arts-administration role: cultural-venue or festival management, or programming.</p>
+      </div>
+    </section>
+
+    <section id="mandatory">
+      <div class="wrap">
+        <p class="kicker">Mandatory skills</p>
+        <h2>Mandatory skills</h2>
+
+        <div class="skill lead">
+          <h3>Working independently</h3>
+          <dl>
+            <dt>What it means to me</dt>
+            <dd>running my own research and making my own calls on a task, the way an administrator has to once a project is handed over to them.</dd>
+            <dt>Action</dt>
+            <dd>for the A1 John Lewis "Man on the Moon" analysis I picked the campaign, did the research, and put the deck together and presented it on my own.</dd>
+            <dt>Outcome</dt>
+            <dd>an argument that came out of my own judgement, which is the self-direction you need to run a programme on your own.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> the A1 deck and the research notes behind it.</span>
+        </div>
+
+        <div class="skill lead">
+          <h3>Willingness to learn</h3>
+          <dl>
+            <dt>What it means to me</dt>
+            <dd>picking up a technique I haven't met before rather than falling back on a hunch.</dd>
+            <dt>Action</dt>
+            <dd>I sat down and got my head round narrative and transportation theory, semiotics and pathos so I could use them properly on the ad, worked out the register a blog needs for A2, and got into the habit of declaring AI use the way the brief sets out.</dd>
+            <dt>Outcome</dt>
+            <dd>a defensible analysis instead of a reaction.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> the A1 theory slide, plus my A2 draft alongside the final.</span>
+        </div>
+
+        <div class="skill">
+          <h3>Time-management and prioritisation</h3>
+          <dl>
+            <dt>What it means to me</dt>
+            <dd>spacing the workload out so two pieces never demand my full attention in the same week.</dd>
+            <dt>Action</dt>
+            <dd>the module stacked up fast. A1 went in on 3 July, then both A2 and A3 landed on 31 July. I looked at that clash from the start and gave the bigger build, the portfolio, its own slot in the run-up rather than fighting both at once.</dd>
+            <dt>Outcome</dt>
+            <dd>I kept moving instead of cramming.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> my study planner / timeline.</span>
+        </div>
+
+        <div class="skill">
+          <h3>Persistence, following instructions and trustworthiness</h3>
+          <dl>
+            <dt>What it means to me</dt>
+            <dd>staying with a task's rules right through the slow, fiddly parts, and being straight about what is and isn't my own work.</dd>
+            <dt>Action</dt>
+            <dd>I held to the set ten-part A1 layout and the Harvard referencing rules without cutting corners, kept redrafting A2 until it landed on the right length and tone, and put my name to the own-work declaration.</dd>
+            <dt>Outcome</dt>
+            <dd>a submission that met the brief on its own terms.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> brief compliance and my reference list.</span>
+        </div>
+
+        <div class="skill">
+          <h3>Meeting commitments and deadlines</h3>
+          <dl>
+            <dt>What it means to me</dt>
+            <dd>turning up with the work when I said I would, which in a venue means people are counting on it being ready.</dd>
+            <dt>Action</dt>
+            <dd>I logged every component through FSB Connect on its due date, including the two that shared 31 July.</dd>
+            <dt>Outcome</dt>
+            <dd>nothing handed in late, even with two falling together.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> my submission confirmations and a personal done-list.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="elective">
+      <div class="wrap">
+        <p class="kicker">Elective skills</p>
+        <h2>Elective skills</h2>
+
+        <div class="skill elect">
+          <h3>Self-management and responsibility</h3>
+          <dl>
+            <dt>Action</dt>
+            <dd>I kept my own schedule and submissions on track without anyone prompting me, made a point of sourcing honestly and flagging AI use, and stayed unhurried in how I prepared.</dd>
+            <dt>Outcome</dt>
+            <dd>it shows I can hold myself to a plan and answer for the work.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> my own tracker.</span>
+        </div>
+
+        <div class="skill elect">
+          <h3>Emotional intelligence / working with others</h3>
+          <dl>
+            <dt>Action</dt>
+            <dd>with the A1 pitch I planned it around a live room, weighing what would genuinely move people against what would slide into manipulation, which is the heart of the "sadvertising" ethics call, and for A2 I wrote for a student and early-career reader instead of for the marker.</dd>
+            <dt>Outcome</dt>
+            <dd>a talk and a post pitched at the people actually receiving them, which is the empathy a cultural-venue communicator lives on.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> the A1 audience slide and the A2 blog.</span>
+        </div>
+
+        <div class="skill elect">
+          <h3>Self-control / composure (optional third)</h3>
+          <dl>
+            <dt>Action</dt>
+            <dd>I kept steady across the dual deadline and the live presentation rather than letting nerves run the day.</dd>
+            <dt>Outcome</dt>
+            <dd>I delivered without the panic taking over.</dd>
+          </dl>
+          <span class="evidence"><b>Evidence:</b> my staged plan and submission dates.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="artefacts">
+      <div class="wrap">
+        <p class="kicker">Work</p>
+        <h2>Evidence / artefacts gallery</h2>
+        <ul class="artefacts">
+          <li><b>John Lewis "Man on the Moon" visual-communication deck (A1):</b> the piece I researched and presented solo, so it stands behind working independently and willingness to learn.</li>
+          <li><b>Academic-assessments blog post (A2):</b> written for a peer reader and redrafted to brief, so it backs persistence and emotional intelligence.</li>
+          <li><b>Individual infographic poster (formative):</b> my own design and research, sitting behind working independently and self-management.</li>
+          <li><b>Study planner / timeline:</b> how I mapped the 31 July clash, evidencing time-management and meeting deadlines.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <div class="wrap">
+        <p class="kicker">Reflection</p>
+        <h2>Reflection and next steps</h2>
+        <div class="reflect-panel">
+          <p class="model">Reflection &middot; 150 words &middot; Atkins and Murphy's model of reflection</p>
+          <p>I'll be honest about what nagged at me before the A1 presentation. I could feel the John Lewis "Man on the Moon" ad working on me, but "it just feels moving" was all I had to defend it, and that unsettled me. I had to stand up alone and present the Age UK campaign as a properly evidenced, audience-aware argument rather than a gut reaction. Working through it, I saw why my opinion felt thin, and my willingness to learn meant picking up narrative and transportation theory, semiotics and pathos, then working independently to back each claim with Harvard sources. The harder part was judging the ethics fairly, weighing charity-linked "sadvertising" against the commercial motive, while self-managing two deadlines on 31 July. What I take into arts administration is the habit of reading the audience, asking whether a message is responsible, and proving why it will land before I put it in front of people (Atkins and Murphy, 1993).</p>
+        </div>
+
+        <h3>What's next</h3>
+        <p>I've put the 150-word reflection on this page too, so the portfolio and the reflection tell the same story. From here:</p>
+        <ul class="next">
+          <li>Carry the evidence-first habit and the audience-reading into anything I communicate for a venue or programme.</li>
+          <li>Find an arts-administration placement or volunteering (a festival, gallery or theatre) to test this in a real setting.</li>
+          <li>Plan earlier so two deadlines never collide like that again.</li>
+          <li>Update the page as new work comes through and keep it public.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills-log">
+      <div class="wrap">
+        <p class="kicker">BSM24003 &middot; Contexts of the Creative Industries</p>
+        <h2>Employability Skills Log</h2>
+        <p class="course" style="font-size:14px;color:var(--ink-soft);margin:0 0 14px;">Mihaela-Julieta Diaconu &mdash; BSc (Hons) Business Management, Level&nbsp;3 (Ravensbourne). Module: BSM24003 Contexts of the Creative Industries.</p>
+        <p class="lede">I've pulled this log together to show the five employability skills the module asked us to develop, and where I can actually point to each one.</p>
+        <p>Two assignments give me most of what I'm drawing on: the Task&nbsp;1 recorded account I did on the theatre industry, and the Task&nbsp;2 show and tell about my grandmother's carved wooden music box, a Romanian heirloom passed down the family. My plan is to work in arts and cultural-sector administration, so for each skill I've tied it back to what it takes to keep cultural venues and festivals running.</p>
+
+        <h3>Part A &mdash; The five skills</h3>
+
+        <div class="skill lead">
+          <h4>1. Researching and placing the industry in context</h4>
+          <p>For the Task&nbsp;1 account I got to grips with where theatre came from: the Greek and Roman amphitheatres, the medieval mystery plays, Shakespeare and the Globe, then the West End and Broadway, plus the subsidised and repertory side the Arts Council helps keep going. Everything went into a dated timeline with a note of where it came from.</p>
+          <span class="evidence"><b>To show for it:</b> my research notes, the reference list, and the finished theatre timeline slide.</span>
+        </div>
+
+        <div class="skill lead">
+          <h4>2. Presenting out loud and through visuals</h4>
+          <p>Two timed pieces: the theatre account in 10 minutes, the music box talk in about 5. For both I drafted a plan, rehearsed the timing until it fit, and worked from the slides and the object itself rather than reading straight off the page.</p>
+          <span class="evidence"><b>To show for it:</b> a still from the recorded video, one of the theatre deck slides, the music box, and the upload link.</span>
+        </div>
+
+        <div class="skill lead">
+          <h4>3. Digital and organisational competence</h4>
+          <p>I filmed and exported the Task&nbsp;1 video on my own, built the slide deck, and set this log up in the browser. Alongside that I looked at the everyday admin software cultural venues rely on &mdash; box-office and event-booking systems &mdash; because that's the work I'm aiming for.</p>
+          <span class="evidence"><b>To show for it:</b> a grab of the recording software and the editing view of this page.</span>
+        </div>
+
+        <div class="skill lead">
+          <h4>4. Managing my own workload to deadline</h4>
+          <p>Quite a lot ran at once across the module. I got my Task&nbsp;2 write-up handed in just before I gave the talk in class, then kept Task&nbsp;1 and this log ticking over towards the Week&nbsp;12 hand-in. What got me through was carving the work into smaller pieces and treating the rehearsal slots as fixed so they didn't slide.</p>
+          <span class="evidence"><b>To show for it:</b> a grab of my planner and the Connect submission receipt.</span>
+        </div>
+
+        <div class="skill lead">
+          <h4>5. Reflective, ethical and cultural awareness</h4>
+          <p>The music box got me thinking about what a family object holds onto, and why keeping cultural things alive matters to me. The theatre research pushed me into the harder questions too: how shaky the funding can be, who actually gets access, whether the stage looks like the audience, and the carbon cost of touring big shows.</p>
+          <span class="evidence"><b>To show for it:</b> the music box with a short caption, and the "current challenges" slide from my Task&nbsp;1 deck.</span>
+        </div>
+
+        <h3>Part B &mdash; Reflection</h3>
+        <div class="reflect-panel">
+          <p class="model">Reflection &middot; DATA model &middot; Peters, 1991</p>
+          <p><b>Describe</b> &mdash; my two big pieces were the recorded account on the theatre industry and the show and tell about my grandmother's carved wooden music box, both for BSM24003.</p>
+          <p><b>Analyse</b> &mdash; between them I dug into theatre's past and turned it into a cited timeline, wrote and filmed the 10-minute account, and got the 5-minute talk ready and delivered; the slides and this log were built digitally and I kept the staggered deadlines in hand; the hardest bits were holding a talk to its time limit and keeping calm while presenting.</p>
+          <p><b>Theorise</b> &mdash; that leaves me able to evidence five things the arts care about: research and contextual analysis; spoken and visual communication; digital and organisational competence; self-management; and reflective, ethical and cultural awareness.</p>
+          <p><b>Act</b> &mdash; I'll carry these into arts administration, and the area I most want to work on next is feeling surer of myself when I present.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills-log-01">
+      <div class="wrap">
+        <p class="kicker">BSM24001 &middot; Critical and Creative Thinking</p>
+        <h2>Employability Skills Log</h2>
+        <p class="course" style="font-size:14px;color:var(--ink-soft);margin:0 0 14px;">Mihaela-Julieta Diaconu &mdash; BSc (Hons) Business Management, Level&nbsp;3 (Ravensbourne). Module: BSM24001 Critical and Creative Thinking &mdash; Task&nbsp;3.</p>
+        <p class="lede">I'm Mihaela-Julieta Diaconu, a Business Management student heading towards arts and cultural-sector administration.</p>
+        <p>The evidence below comes from this module's MCQ quiz (Task&nbsp;1) and our arts-funding debate (Task&nbsp;2).</p>
+
+        <h3>Part A &mdash; The five skills</h3>
+
+        <div class="skill lead">
+          <h4>1. Working independently and self-direction</h4>
+          <p>Nobody chased me to revise for the in-class quiz. Early in the module I set my own plan across the five areas the module covers &mdash; things like framing problems, creative-thinking techniques, reflection, weighing evidence and critical questioning &mdash; and worked through them on my own. I walked into the 45-minute sitting actually ready. That is the same self-starting I would need running a venue's programme.</p>
+        </div>
+
+        <div class="skill lead">
+          <h4>2. Time-management and prioritising under deadline</h4>
+          <p>Quiz revision and debate prep landed on the same module timeline, so I built a weekly plan and decided what came first. Both were ready in time. There was no panicking the night before, and that mattered when two pieces of work were stacked on top of each other.</p>
+        </div>
+
+        <div class="skill lead">
+          <h4>3. Persistence and following instructions</h4>
+          <p>My first go at the against-the-motion case (cut the subsidy) fell apart once I checked it against the evidence. I kept reworking the argument cards into the brief's claim, evidence and reasoning shape until they held up, and I delivered the segment my group had given me. The team ended up with something they could count on.</p>
+        </div>
+
+        <div class="skill lead">
+          <h4>4. Willingness to learn new tools and methods</h4>
+          <p>I picked up Harvard referencing properly and learned to evaluate sources, sorting Arts Council and DCMS policy material from plain opinion. I use the same checking now when I help sort the listings for my local arts society. It meant I could cite proper academic and policy sources instead of second-guessing myself.</p>
+        </div>
+
+        <div class="skill lead">
+          <h4>5. Frustration and stress management</h4>
+          <p>I get nervous before speaking, and the 20-minute debate on top of the quiz made that worse. I used short rehearsals and broke the prep into small chunks so it didn't pile up on me. On the day I got my side of the arts-funding motion across clearly and on time.</p>
+        </div>
+
+        <h3>Part B &mdash; Reflective Summary</h3>
+        <div class="reflect-panel">
+          <p class="model">Reflection &middot; Boud, Keogh and Walker, 1985</p>
+          <p>Looking back through Boud, Keogh and Walker's (1985) model helped me make sense of how these skills grew. What happened was I sat the quiz and then prepared and delivered my side of the arts-funding public-subsidy debate, all under time pressure. Going back over it, the good feelings were real &mdash; my confidence climbed after the quiz, and I was pleased when my point about keeping culture accessible landed well, which is the sort of case I want to make as an arts administrator. The harder feelings were nerves before speaking and real frustration building the against-the-motion arguments, which was the part I struggled with most and nearly let throw my prep. Re-evaluating it, practising structured argument and weighing policy sources made my thinking sharper and my contributions more credible, and the deadline-juggling and teamwork are pretty much what coordinating an arts programme needs. Next I want to carry the revision-planning and structured-argument habits into the following module and into my arts-society work.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="ai">
+      <div class="wrap">
+        <p class="kicker">Declaration</p>
+        <h2>A note on AI</h2>
+        <div class="ai-note">
+          <h4>A note on AI</h4>
+          <p>Wherever I drew on AI tools this module, I flagged it at submission as the guidance requires. Everything written on this page is mine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="refs">
+      <div class="wrap">
+        <p class="kicker">References</p>
+        <h2>References</h2>
+        <p class="ref">Atkins, S. and Murphy, K. (1993) 'Reflection: a review of the literature', <i>Journal of Advanced Nursing</i>, 18(8), pp. 1188&ndash;1192.</p>
+        <p class="ref">Peters, J.M. (1991) 'Strategies for reflective practice', in <i>New Directions for Adult and Continuing Education</i> (the DATA model: Describe, Analyse, Theorise, Act).</p>
+        <p class="ref">Boud, D., Keogh, R. and Walker, D. (1985) <i>Reflection: Turning Experience into Learning</i>. London: Kogan Page.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Mihaela-Julieta Diaconu &middot; BSc (Hons) Business Management (Level&nbsp;3) &middot; Ravensbourne University London &middot; BSM24002 Academic and Professional Writing and Communication.</p>
+  </div>
+</footer>
+</body>
+</html>
